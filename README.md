@@ -13,7 +13,9 @@ và mấy script train để tự dựng lại. Chỉ đọc pixel trên màn h�
 
 ```bat
 cd maplekmstextsolver-captcha
-python main.py
+python challenge_app13.py --port 8777
+:: mo http://127.0.0.1:8777
+python v1.py
 ```
 
 - Quét full screen, không cần chọn vùng. `Chọn vùng` chỉ dùng khi muốn khoanh tay.
@@ -56,18 +58,18 @@ Tất cả dùng chung kiến trúc `FactorCTC`: CNN nhỏ + GRU 2 chiều + 4 h
 
 | File | Việc |
 |---|---|
-| `base.py` | train gốc real + synthetic |
-| `screen.py` | fine-tune trên render 918×236 |
-| `hard.py` | hard-frame curriculum |
-| `mask.py` | masked-frame (đã đóng) |
-| `inline.py` | hard trainer ổn định, không eval in-process |
+| `v14.py` | train gốc real + synthetic |
+| `v15.py` | fine-tune trên render 918×236 |
+| `v16.py` | hard-frame curriculum |
+| `v17.py` | masked-frame (đã đóng) |
+| `v18.py` | hard trainer ổn định, không eval in-process |
 
 ```bat
-python mapleocr\train\base.py --mode mix
-python mapleocr\train\screen.py --minutes 180
-python mapleocr\train\hard.py
-python mapleocr\train\mask.py
-python mapleocr\train\inline.py
+python mapleocr\train\v14.py --mode mix
+python mapleocr\train\v15.py --minutes 180
+python mapleocr\train\v16.py
+python mapleocr\train\v17.py
+python mapleocr\train\v18.py
 ```
 
 Dữ liệu: 99 GIF thật (5,899 frame) + synthetic renderer. Augment gồm blur,
@@ -96,16 +98,17 @@ timing và nén ảnh của game khác hoàn toàn; corpus chỉ bám hình dạ
 ### Cấu trúc ngắn
 
 ```
-main.py                  overlay entry
-overlay_typing.py        shim cho test cũ
-ocr_pipeline.py          detect + OCR + sequence
-snap.py                  snap caption, fragment-merge
+v1.py                    overlay entry
+v2.py                    shim cho test cũ
+v3.py                    detect + OCR + sequence
+v4.py                    snap caption, fragment-merge
 mksolver/                model, data, train gốc
-challenge_app/           app test 99 GIF
+challenge_app/           app test 99 GIF (v13.py)
 mapleocr/train/          5 script train rút gọn
 mapleocr/assetgif/       99 GIF gốc + labels.json + SOURCE.md
 mapleocr/assets/         chart + screenshot
 checkpoints/             model đã train
+code/ (trong zip)        v1..v5, mksolver/, challenge_app/, checkpoints/
 ```
 
 ---
@@ -116,7 +119,9 @@ checkpoints/             model đã train
 
 ```bat
 cd maplekmstextsolver-captcha
-python main.py
+python challenge_app13.py --port 8777
+:: mo http://127.0.0.1:8777
+python v1.py
 ```
 
 - Full-screen scan, no region needed. `Chọn vùng` is only for manual selection.
@@ -160,18 +165,18 @@ Five compact scripts in `mapleocr/train/`, no comments, globals renamed to
 
 | File | Job |
 |---|---|
-| `base.py` | base real + synthetic training |
-| `screen.py` | fine-tune on 918×236 renders |
-| `hard.py` | hard-frame curriculum |
-| `mask.py` | masked frames (closed) |
-| `inline.py` | stable hard trainer, no in-process eval |
+| `v14.py` | base real + synthetic training |
+| `v15.py` | fine-tune on 918×236 renders |
+| `v16.py` | hard-frame curriculum |
+| `v17.py` | masked frames (closed) |
+| `v18.py` | stable hard trainer, no in-process eval |
 
 ```bat
-python mapleocr\train\base.py --mode mix
-python mapleocr\train\screen.py --minutes 180
-python mapleocr\train\hard.py
-python mapleocr\train\mask.py
-python mapleocr\train\inline.py
+python mapleocr\train\v14.py --mode mix
+python mapleocr\train\v15.py --minutes 180
+python mapleocr\train\v16.py
+python mapleocr\train\v17.py
+python mapleocr\train\v18.py
 ```
 
 Data: 99 real GIFs (5,899 frames) plus a synthetic renderer. Augmentation:
@@ -196,16 +201,17 @@ and compression are different; the corpus only matches shape, colour and rhythm.
 ### Short layout
 
 ```
-main.py                  overlay entry
-overlay_typing.py        compatibility shim
-ocr_pipeline.py          detection + OCR + sequence
-snap.py                  caption snapping, fragment merge
+v1.py                    overlay entry
+v2.py                    compatibility shim
+v3.py                    detection + OCR + sequence
+v4.py                    caption snapping, fragment merge
 mksolver/                model, data, original training
-challenge_app/           99-GIF test app
+challenge_app/           99-GIF test app (v13.py)
 mapleocr/train/          five compact training scripts
 mapleocr/assetgif/       99 original GIFs + labels.json + SOURCE.md
 mapleocr/assets/         charts + screenshots
 checkpoints/             trained models
+code/ (in zip)           v1..v5, mksolver/, challenge_app/, checkpoints/
 ```
 
 ---
