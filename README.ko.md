@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/OCR-99%2F99-brightgreen">
 </p>
 
-<video src="assets/demo.mp4" controls width="100%"></video>
+![demo](assets/demo.gif)
 
 [▶ 데모 영상 보기](assets/demo.mp4)
 
